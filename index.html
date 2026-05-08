@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Rapido Mom Mode</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+img{
+  -webkit-user-drag:none;
+  user-select:none;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:#111;
+  touch-action:manipulation;
+}
+
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100svh;
+}
+
+.app-container{
+  position:relative;
+  width:min(100vw,500px);
+  height:700px;
+  aspect-ratio:5/8;
+  overflow:hidden;
+  background:#f7f1e7;
+}
+/* ================= COMMON ================= */
+
+.frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transition:.6s ease;
+}
+
+.frame.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(1.03);
+}
+
+.logo{
+  position:absolute;
+  top:40px;
+  left:50%;
+  transform:translateX(-50%);
+  width:120px;
+  z-index:20;
+}
+
+.bg-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+  to top,
+  rgba(0,0,0,.03),
+  rgba(0,0,0,0));
+}
+
+.task-completed{
+  position:absolute;
+  left:50%;
+  bottom:25px;
+  transform:
+  translateX(-50%)
+  translateY(120%);
+  width:88%;
+  opacity:0;
+  z-index:100;
+  transition:.4s ease;
+}
+
+.task-completed.show{
+  opacity:1;
+  transform:
+  translateX(-50%)
+  translateY(0);
+}
+
+/* ================= FRAME 1 ================= */
+
+.frame1-main{
+  position:absolute;
+  top:45%;
+  left:50%;
+  transform:
+  translate(-50%,-50%);
+  width:92%;
+  z-index:5;
+}
+
+.cta-wrapper{
+  position:absolute;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  width:45%;
+  z-index:20;
+}
+
+.cta-btn{
+  width:100%;
+  border:none;
+  background:none;
+  cursor:pointer;
+  position:relative;
+  animation:floatBtn 2s infinite;
+  transition:.2s ease;
+}
+
+.cta-btn:hover{
+  transform:scale(1.05);
+}
+
+.cta-btn:active{
+  transform:scale(.9);
+}
+
+.cta-image{
+  width:100%;
+  display:block;
+}
+
+.pulse-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50px;
+  animation:pulse 2s infinite;
+}
+
+/* ================= FRAME 2 ================= */
+
+.frame2{
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(100%);
+}
+
+.frame2.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+}
+
+.asset-f2{
+  position:absolute;
+  top:24%;
+  left:50%;
+  transform:translateX(-50%);
+  width:85%;
+}
+.clock{
+  position:absolute;
+  top:32%;
+  left:50%;
+  transform:translateX(-50%);
+  width:280px;
+  cursor:pointer;
+}
+
+.clock.ringing{
+  animation:ring .15s infinite;
+}
+
+.wake-icon{
+  position:absolute;
+  bottom:5%;
+  left:50%;
+  transform:translateX(-50%);
+  width:110px;
+  animation:float 2s infinite;
+}
+
+/* ================= FRAME 3 ================= */
+
+.frame3{
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(100%);
+}
+
+.frame3.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+}
+
+.asset-f3{
+  position:absolute;
+  top:20%;
+  left:50%;
+  transform:translateX(-50%);
+  width:85%;
+}
+
+.tiffin{
+  position:absolute;
+  width:240px;
+  left:50%;
+  top:62%;
+  transform:
+  translate(-50%,-50%);
+  transition:.4s ease;
+}
+
+.hidden-tiffin{
+  opacity:0;
+  visibility:hidden;
+}
+
+.show-tiffin{
+  opacity:1;
+  visibility:visible;
+}
+
+.drop-item{
+  position:absolute;
+  z-index:20;
+  cursor:pointer;
+  transition:
+  all .55s cubic-bezier(.22,.61,.36,1);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+
+#lunchbox{
+  width:150px;
+  top:220px;
+  left:20px;
+}
+
+#apple{
+  width:90px;
+  top:220px;
+  right:20px;
+}
+
+#bottle{
+  width:110px;
+  bottom:100px;
+  left:20px;
+}
+
+#chocolate{
+  width:140px;
+  bottom:100px;
+  right:10px;
+}
+
+/* ================= FRAME 4 ================= */
+
+.frame4{
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(100%);
+}
+
+.frame4.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+}
+
+.asset-f4{
+  position:absolute;
+  top:20%;
+  left:50%;
+  transform:translateX(-50%);
+  width:85%;
+}
+
+.bag{
+  position:absolute;
+  width:220px;
+  left:50%;
+  top:62%;
+  transform:
+  translate(-50%,-50%);
+}
+
+.bag-item{
+  position:absolute;
+  z-index:20;
+  cursor:pointer;
+  transition:
+  all .55s cubic-bezier(.22,.61,.36,1);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+
+#socks{
+  width:90px;
+  top:220px;
+  left:20px;
+}
+
+#tshirt{
+  width:150px;
+  top:180px;
+  right:5px;
+}
+
+#shirt{
+  width:150px;
+  bottom:80px;
+  left:10px;
+}
+
+#lower{
+  width:150px;
+  bottom:80px;
+  right:10px;
+}
+
+/* ================= END SLATE ================= */
+
+.dark-bg{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.90);
+  z-index:400;
+  opacity:0;
+  visibility:hidden;
+  transition:.45s ease;
+}
+
+.dark-bg.show{
+  opacity:1;
+  visibility:visible;
+}
+
+.endslate-popup{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:78%;
+  max-width:390px;
+  border-radius:28px;
+  overflow:hidden;
+  z-index:500;
+  opacity:0;
+  visibility:hidden;
+  transform:
+  translate(-50%,-50%)
+  scale(.75);
+  transition:
+  transform .45s ease,
+  opacity .45s ease;
+  box-shadow:
+  0 25px 60px rgba(0,0,0,.45);
+}
+
+.endslate-popup.show{
+  opacity:1;
+  visibility:visible;
+  transform:
+  translate(-50%,-50%)
+  scale(1);
+}
+
+.endslate-popup img{
+  width:100%;
+  display:block;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes pulse{
+
+  0%{
+    transform:scale(.95);
+    opacity:.7;
+    box-shadow:
+    0 0 0 0 rgba(255,204,0,.6);
+  }
+
+  70%{
+    transform:scale(1);
+    opacity:0;
+    box-shadow:
+    0 0 0 25px rgba(255,204,0,0);
+  }
+
+  100%{
+    opacity:0;
+  }
+
+}
+
+@keyframes floatBtn{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-8px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes float{
+
+  0%{
+    transform:
+    translateX(-50%)
+    translateY(0);
+  }
+
+  50%{
+    transform:
+    translateX(-50%)
+    translateY(-8px);
+  }
+
+  100%{
+    transform:
+    translateX(-50%)
+    translateY(0);
+  }
+
+}
+
+@keyframes ring{
+
+  0%{
+    transform:
+    translateX(-50%)
+    rotate(-5deg);
+  }
+
+  25%{
+    transform:
+    translateX(-50%)
+    rotate(5deg);
+  }
+
+  50%{
+    transform:
+    translateX(-50%)
+    rotate(-5deg);
+  }
+
+  75%{
+    transform:
+    translateX(-50%)
+    rotate(5deg);
+  }
+
+  100%{
+    transform:
+    translateX(-50%)
+    rotate(0deg);
+  }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:600px){
+
+  .app-container{
+  width:100vw;
+  height:700px;
+  max-height:100svh;
+  aspect-ratio:auto;
+}
+  .logo{
+    width:96px;
+    top:18px;
+  }
+
+  .frame1-main{
+    width:94%;
+    top:44%;
+  }
+
+  .cta-wrapper{
+    width:62%;
+    bottom:35px;
+  }
+
+  .asset-f2,
+  .asset-f3,
+  .asset-f4{
+    width:92%;
+  }
+
+  .clock{
+    width:52vw;
+    max-width:240px;
+    top:42%;
+  }
+
+  .wake-icon{
+    width:95px;
+    bottom:6%;
+  }
+
+  .tiffin{
+    width:52vw;
+    max-width:240px;
+    top:60%;
+  }
+
+  .bag{
+    width:48vw;
+    max-width:220px;
+    top:60%;
+  }
+
+  #lunchbox{
+    width:30vw;
+    top:26%;
+    left:3%;
+  }
+
+  #apple{
+    width:18vw;
+    top:27%;
+    right:3%;
+  }
+
+  #bottle{
+    width:22vw;
+    bottom:16%;
+    left:3%;
+  }
+
+  #chocolate{
+    width:26vw;
+    bottom:16%;
+    right:2%;
+  }
+
+  #socks{
+    width:18vw;
+    top:28%;
+    left:3%;
+  }
+
+  #tshirt{
+    width:28vw;
+    top:24%;
+    right:2%;
+  }
+
+  #shirt{
+    width:30vw;
+    bottom:14%;
+    left:2%;
+  }
+
+  #lower{
+    width:30vw;
+    bottom:14%;
+    right:2%;
+  }
+
+  .task-completed{
+    width:92%;
+    bottom:18px;
+  }
+
+  .endslate-popup{
+    width:90%;
+    border-radius:22px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+<!-- FRAME 1 -->
+
+<div class="frame frame1" id="frame1">
+
+  <img src="frame1_bg.jpg" class="bg-image">
+
+  <div class="overlay"></div>
+
+  <img src="rapido_logo.png" class="logo">
+
+  <img src="Asset01_f1.png" class="frame1-main">
+
+  <div class="cta-wrapper">
+
+    <button class="cta-btn" id="startBtn">
+
+      <div class="pulse-ring"></div>
+
+      <img src="CTA.png" class="cta-image">
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- FRAME 2 -->
+
+<div class="frame frame2" id="frame2">
+
+  <img src="frames_bg.png" class="bg-image">
+
+  <div class="overlay"></div>
+
+  <img src="rapido_logo.png" class="logo">
+
+  <img src="Asset01_f2.png" class="asset-f2">
+
+  <img src="clock.png" class="clock" id="clock">
+
+  <img src="wake_up_icon.png" class="wake-icon" id="wakeIcon">
+
+  <img src="task_completed.png"
+  class="task-completed"
+  id="taskCompleted2">
+
+</div>
+
+<!-- FRAME 3 -->
+
+<div class="frame frame3" id="frame3">
+
+  <img src="frames_bg.png" class="bg-image">
+
+  <div class="overlay"></div>
+
+  <img src="rapido_logo.png" class="logo">
+
+  <img src="Asset01_f3.png" class="asset-f3">
+
+  <img src="frame3_icons/tiffin.png"
+  class="tiffin"
+  id="tiffinOpen">
+
+  <img src="frame3_icons/close_tiffin.png"
+  class="tiffin hidden-tiffin"
+  id="tiffinClose">
+
+  <img src="frame3_icons/lunch_box.png"
+  class="drop-item"
+  id="lunchbox">
+
+  <img src="frame3_icons/apple.png"
+  class="drop-item"
+  id="apple">
+
+  <img src="frame3_icons/bottle.png"
+  class="drop-item"
+  id="bottle">
+
+  <img src="frame3_icons/choclate.png"
+  class="drop-item"
+  id="chocolate">
+
+  <img src="task_completed.png"
+  class="task-completed"
+  id="taskCompleted3">
+
+</div>
+
+<!-- FRAME 4 -->
+
+<div class="frame frame4" id="frame4">
+
+  <img src="frames_bg.png" class="bg-image">
+
+  <div class="overlay"></div>
+
+  <img src="rapido_logo.png" class="logo">
+
+  <img src="Asset01_f4.png" class="asset-f4">
+
+  <img src="frame4_icons/bag.png"
+  class="bag"
+  id="bag">
+
+  <img src="frame4_icons/socks.png"
+  class="bag-item"
+  id="socks">
+
+  <img src="frame4_icons/tshirt.png"
+  class="bag-item"
+  id="tshirt">
+
+  <img src="frame4_icons/shirt.png"
+  class="bag-item"
+  id="shirt">
+
+  <img src="frame4_icons/lower.png"
+  class="bag-item"
+  id="lower">
+
+  <img src="task_completed.png"
+  class="task-completed"
+  id="taskCompleted4">
+
+</div>
+
+<!-- END SLATE -->
+
+<div class="dark-bg" id="darkBg"></div>
+
+<div class="endslate-popup" id="endslatePopup">
+
+  <img src="popup_endslate.png">
+
+</div>
+
+</div>
+
+<!-- AUDIO -->
+
+<audio id="clickSound">
+<source src="sound.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="alarmSound" loop>
+<source src="alarm.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="successSound">
+<source src="success.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ================= ELEMENTS ================= */
+
+const clickSound =
+document.getElementById('clickSound');
+
+const successSound =
+document.getElementById('successSound');
+
+const alarmSound =
+document.getElementById('alarmSound');
+
+const frame1 =
+document.getElementById('frame1');
+
+const frame2 =
+document.getElementById('frame2');
+
+const frame3 =
+document.getElementById('frame3');
+
+const frame4 =
+document.getElementById('frame4');
+
+/* ================= FRAME 1 ================= */
+
+const startBtn =
+document.getElementById('startBtn');
+
+startBtn.addEventListener('click', ()=>{
+
+  clickSound.currentTime = 0;
+  clickSound.play();
+
+  startBtn.style.transform =
+  'scale(.88)';
+
+  setTimeout(()=>{
+
+    startBtn.style.transform =
+    'scale(1)';
+
+  },120);
+
+  setTimeout(()=>{
+
+    frame1.classList.add('hidden');
+
+    frame2.classList.add('show');
+
+  },350);
+
+});
+
+/* ================= FRAME 2 ================= */
+
+const clock =
+document.getElementById('clock');
+
+const wakeIcon =
+document.getElementById('wakeIcon');
+
+const taskCompleted2 =
+document.getElementById('taskCompleted2');
+
+let frame2Opened = false;
+
+function openFrame3(){
+
+  if(frame2Opened) return;
+
+  frame2Opened = true;
+
+  frame2.classList.remove('show');
+
+  frame2.classList.add('hidden');
+
+  frame3.classList.add('show');
+
+}
+
+clock.addEventListener('click', ()=>{
+
+  wakeIcon.style.display = 'none';
+
+  clock.classList.add('ringing');
+
+  alarmSound.currentTime = 0;
+  alarmSound.play();
+
+  setTimeout(()=>{
+
+    clock.classList.remove('ringing');
+
+    alarmSound.pause();
+
+    taskCompleted2.classList.add('show');
+
+    successSound.currentTime = 0;
+    successSound.play();
+
+    setTimeout(()=>{
+
+      openFrame3();
+
+    },900);
+
+  },1400);
+
+});
+
+frame2.addEventListener('click', ()=>{
+
+  if(taskCompleted2.classList.contains('show')){
+
+    openFrame3();
+
+  }
+
+});
+
+/* ================= AUTO DROP ================= */
+
+function setupAutoDrop(
+itemsSelector,
+target,
+popup,
+callback
+){
+
+  const items =
+  document.querySelectorAll(itemsSelector);
+
+  let completed = 0;
+
+  items.forEach(item=>{
+
+    item.addEventListener('pointerdown', ()=>{
+
+      if(item.dataset.done === 'true')
+      return;
+
+      item.dataset.done = 'true';
+
+      clickSound.currentTime = 0;
+      clickSound.play();
+
+      const targetRect =
+      target.getBoundingClientRect();
+
+      const containerRect =
+      document.querySelector('.app-container')
+      .getBoundingClientRect();
+
+      const targetCenterX =
+      (targetRect.left - containerRect.left) +
+      (targetRect.width / 2);
+
+      const targetCenterY =
+      (targetRect.top - containerRect.top) +
+      (targetRect.height / 2);
+
+      item.style.left =
+      targetCenterX + 'px';
+
+      item.style.top =
+      targetCenterY + 'px';
+
+      item.style.right = 'auto';
+
+      item.style.bottom = 'auto';
+
+      item.style.transform =
+      'translate(-50%,-50%) scale(.28)';
+
+      item.style.opacity = '0';
+
+      item.style.pointerEvents =
+      'none';
+
+      completed++;
+
+      if(completed === 4){
+
+        setTimeout(()=>{
+
+          popup.classList.add('show');
+
+          successSound.currentTime = 0;
+          successSound.play();
+
+          if(callback){
+            callback();
+          }
+
+        },350);
+
+      }
+
+    });
+
+  });
+
+}
+
+/* ================= FRAME 3 ================= */
+
+const tiffinOpen =
+document.getElementById('tiffinOpen');
+
+const tiffinClose =
+document.getElementById('tiffinClose');
+
+const taskCompleted3 =
+document.getElementById('taskCompleted3');
+
+let frame3Opened = false;
+
+function openFrame4(){
+
+  if(frame3Opened) return;
+
+  frame3Opened = true;
+
+  frame3.classList.remove('show');
+
+  frame3.classList.add('hidden');
+
+  frame4.classList.add('show');
+
+}
+
+setupAutoDrop(
+'.drop-item',
+tiffinOpen,
+taskCompleted3,
+()=>{
+
+  tiffinOpen.classList.add(
+  'hidden-tiffin');
+
+  tiffinClose.classList.remove(
+  'hidden-tiffin');
+
+  tiffinClose.classList.add(
+  'show-tiffin');
+
+  setTimeout(()=>{
+
+    openFrame4();
+
+  },900);
+
+}
+);
+
+frame3.addEventListener('click', ()=>{
+
+  if(taskCompleted3.classList.contains('show')){
+
+    openFrame4();
+
+  }
+
+});
+
+/* ================= FRAME 4 ================= */
+
+const bag =
+document.getElementById('bag');
+
+const taskCompleted4 =
+document.getElementById('taskCompleted4');
+
+const darkBg =
+document.getElementById('darkBg');
+
+const endslatePopup =
+document.getElementById('endslatePopup');
+
+setupAutoDrop(
+'.bag-item',
+bag,
+taskCompleted4,
+()=>{
+
+  setTimeout(()=>{
+
+    darkBg.classList.add('show');
+
+    endslatePopup.classList.add('show');
+
+    successSound.currentTime = 0;
+    successSound.play();
+
+  },900);
+
+}
+);
+
+</script>
+
+</body>
+</html>
